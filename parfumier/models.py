@@ -4,7 +4,7 @@ the serializer to allow to create a reset password token, mongodb,
 current_app for the above and login_manager to deal with user session
 """
 from werkzeug.security import check_password_hash
-from itsdangerous import TimedJSONWebSignatureSerializer as Serializer
+from itsdangerous import URLSafeTimedSerializer as Serializer
 from flask import current_app
 from parfumier import login_manager, mongo
 
@@ -76,17 +76,17 @@ class User:
         life length.
         Returns a serialised token, decoded.
         """
-        ser = Serializer(current_app.config["SECRET_KEY"], expires_sec)
-        return ser.dumps({"email": self.email}).decode("utf-8")
+        ser = Serializer(current_app.config["SECRET_KEY"])
+        return ser.dumps({"email": self.email}, salt="reset-password")
 
     @staticmethod
-    def verify_reset_token(token):
+    def verify_reset_token(token, expires_sec=1800):
         """
         Veryfies the validity of the token generated above.
         """
         ser = Serializer(current_app.config["SECRET_KEY"])
         try:
-            email = ser.loads(token)["email"]
+            email = ser.loads(token, salt="reset-password", max_age=expires_sec)["email"]
         except Exception:
             return None
         return mongo.db.users.find_one({"email": email})
