@@ -1,24 +1,24 @@
 <!-- Edit Perfume form -->
 <form method=POST enctype="multipart/form-data" id="form-perfume" novalidate>
     {{ form.hidden_tag() }}
-    <div class="form-row mb-4">
+    <div class="row mb-4">
         <div class="col-6 col-md-3 text-center">
             <img src="{{ current_perfume.picture }}" class="perfume-picture" alt="picture" width="140" height="164" loading="lazy">
         </div>
         <div class="col-6 col-md-3">
             <p class="form-control-thumbnail border-white">
-                <p class="form-control-filename new-pic-select ml-4 shadow-sm" data-text="New Picture" id="pictureFileName"></p>
+                <p class="form-control-filename new-pic-select ms-4 shadow-sm" data-text="New Picture" id="pictureFileName"></p>
             </p>
         </div>
-        <div class="col-12 col-md-6 text-right pl-3">
+        <div class="col-12 col-md-6 text-end ps-3">
             <p class="edit-user-username">{{ current_perfume.name }}</p>
             <p class="edit-user-names">{{ current_perfume.brand }}</p>
             <p class="edit-user-email">{{ current_perfume.perfume_type }}</p>
         </div>
     </div>
 
-    <div class="form-group">
-        {{ form.brand.label(class="form-control-label") }}
+    <div class="mb-3">
+        {{ form.brand.label(class="form-label") }}
         {% if form.brand.errors %}
         {{ form.brand(class="form-control form-control-md is-invalid border-white shadow-sm item") }}
         <div class="invalid-feedback">
@@ -31,8 +31,8 @@
         {% endif %}
     </div>
 
-    <div class="form-group">
-        {{ form.name.label(class="form-control-label") }}
+    <div class="mb-3">
+        {{ form.name.label(class="form-label") }}
         {% if form.name.errors %}
         {{ form.name(class="form-control form-control-md is-invalid border-white shadow-sm item") }}
         <div class="invalid-feedback">
@@ -45,10 +45,10 @@
         {% endif %}
     </div>
 
-    <div class="form-group">
-        {{ form.perfume_type.label(class="form-control-label") }}
+    <div class="mb-3">
+        {{ form.perfume_type.label(class="form-label") }}
         {% if form.perfume_type.errors %}
-        <select class="custom-select is-invalid" id="perfume_type" name="perfume_type">
+        <select class="form-select is-invalid" id="perfume_type" name="perfume_type">
             <option disabled>Choose type</option>
             {% for type in types %}
             <option value="{{ type.type_name }}">{{ type.type_name }}</option>
@@ -61,7 +61,7 @@
         </div>
         {% else %}
         <div class="input-group mb-3">
-            <select class="custom-select border-white shadow-sm" id="perfume_type" name="perfume_type">
+            <select class="form-select border-white shadow-sm" id="perfume_type" name="perfume_type">
                 <option value="None given" disabled>Choose type</option>
                 {% for type in types %}
                 {% if type.type_name == form.perfume_type.data %}
@@ -75,8 +75,8 @@
         {% endif %}
     </div>
 
-    <div class="form-group">
-        {{ form.description.label(class="form-control-label") }}
+    <div class="mb-3">
+        {{ form.description.label(class="form-label") }}
         {% if form.description.errors %}
         {{ form.description(class="form-control form-control-md is-invalid border-white shadow-sm") }}
         <div class="invalid-feedback">
@@ -89,9 +89,9 @@
         {% endif %}
     </div>
 
-    <div class="form-row mt-4">
-        <div class="col-4 text-center text-sm-left">
-            {{ form.picture.label(class="btn shadow-sm btn-sm my-buttons green form-control-label") }}
+    <div class="row mt-4">
+        <div class="col-4 text-center text-sm-start">
+            {{ form.picture.label(class="btn shadow-sm btn-sm my-buttons green form-label") }}
             {{ form.picture(class="form-control-file") }}
             {% if form.picture.errors %}
             {% for error in form.picture.errors %}
@@ -104,7 +104,7 @@
             <a class="btn btn-sm my-buttons yellow" href="{{ url_for("perfumes.perfume", perfume_id=current_perfume._id) }}">Cancel</a>
         </div>
 
-        <div class="col-4 text-center text-sm-right">
+        <div class="col-4 text-center text-sm-end">
             {{ form.submit(class="btn btn-sm my-buttons blue shadow-sm text-center") }}
         </div>
     </div>

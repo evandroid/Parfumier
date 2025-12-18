@@ -5,15 +5,14 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title">Please leave a review</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">×</span>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                 </button>
             </div>
             <form method=POST action="{{ url_for("reviews.review_perfume", perfume_id=perfume._id) }}" id="form-review"
                 class="shadow-none" novalidate>
                 <div class="modal-body">
                     {{ add_review_form.hidden_tag() }}
-                    <div class="form-group">
+                    <div class="mb-3">
                         {% if add_review_form.review.errors %}
                         {{ add_review_form.review(class="form-control form-control-md is-invalid ckeditor") }}
                         <div class="invalid-feedback">
@@ -27,7 +26,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <div class="form-group">
+                    <div class="mb-3">
                         {{ add_review_form.submit(class="btn btn-sm shadow-sm btn-sm my-buttons blue") }}
                     </div>
                 </div>

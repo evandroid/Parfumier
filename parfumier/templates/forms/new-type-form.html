@@ -2,8 +2,8 @@
 <form class="shadow-sm" enctype="multipart/form-data" method=POST id="form-type" novalidate>
     {{ form.hidden_tag() }}
 
-    <div class="form-group">
-        {{ form.type_name.label(class="form-control-label") }}
+    <div class="mb-3">
+        {{ form.type_name.label(class="form-label") }}
         {% if form.type_name.errors %}
         {{ form.type_name(class="form-control form-control-md is-invalid border-white shadow-sm item") }}
         <div class="invalid-feedback">
@@ -16,8 +16,8 @@
         {% endif %}
     </div>
 
-    <div class="form-group">
-        {{ form.description.label(class="form-control-label") }}
+    <div class="mb-3">
+        {{ form.description.label(class="form-label") }}
         {% if form.description.errors %}
         {{ form.description(class="form-control form-control-md is-invalid border-white shadow-sm item") }}
         <div class="invalid-feedback">
@@ -30,9 +30,9 @@
         {% endif %}
     </div>
 
-    <div class="form-row mt-4">
+    <div class="row mt-4">
         <div class="col-4 mt-0">
-            {{ form.type_picture.label(class="btn btn-sm shadow-sm my-buttons green form-control-label mt-2") }}
+            {{ form.type_picture.label(class="btn btn-sm shadow-sm my-buttons green form-label mt-2") }}
             {{ form.type_picture(class="form-control-file") }}
             {% if form.type_picture.errors %}
             {% for error in form.type_picture.errors %}
@@ -42,9 +42,9 @@
         </div>
         <div class="col-4 text-center">
             <span class="form-control-thumbnail picture-type"></span>
-            <span class="form-control-filename small ml-0 shadow-sm mt-3" data-text="Picture" id="pictureFileName"></span>
+            <span class="form-control-filename small ms-0 shadow-sm mt-3" data-text="Picture" id="pictureFileName"></span>
         </div>
-        <div class="col-4 text-right">
+        <div class="col-4 text-end">
             {{ form.submit(class="btn btn-sm my-buttons blue text-center shadow-sm mt-2") }}
         </div>
     </div>

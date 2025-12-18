@@ -1,7 +1,6 @@
 /**
- * Prieviews avatar and perfume image before upload
+ * Previews avatar and perfume image before upload
  * With invaluable input from Roko Buljan
- * @param {HTMLElement} ev
  */
 const imagePreviewer = function (ev) {
     const inputElement = this;
@@ -12,10 +11,10 @@ const imagePreviewer = function (ev) {
 
     if (files && files[0]) {
         const file = files[0];
-        filenameElement.textContent = filenameElement.dataset.text;
+        if (filenameElement) filenameElement.textContent = filenameElement.dataset.text;
         const FR = new FileReader();
         FR.addEventListener("load", function (ev) {
-            thumbnailElement.style.backgroundImage = `url("${ev.target.result}")`;
+            if (thumbnailElement) thumbnailElement.style.backgroundImage = `url("${ev.target.result}")`;
         });
         FR.readAsDataURL(file);
     }
@@ -29,32 +28,41 @@ formControlFileRef.forEach((el) => {
 /**
  * Fades flash messages after a set timeout
  */
-$(document).ready(() => {
+document.addEventListener("DOMContentLoaded", () => {
     setTimeout(function () {
-        $("#flash").fadeOut("slow");
+        const flash = document.getElementById("flash");
+        if (flash) {
+            flash.style.transition = "opacity 1s";
+            flash.style.opacity = 0;
+            setTimeout(() => flash.remove(), 1000);
+        }
     }, 3000);
 });
 
 /**
  * Opens the delete review modal passing data to delete review
  */
-$(".delete-review").on("click", (evt) => {
-    evt.preventDefault();
-    const btnData = $(evt.currentTarget).data();
-    const formDeleteReview = $("#form-delete-review");
-    formDeleteReview.find('[name="review_id"]').val(btnData.review_id);
-    formDeleteReview.find('[name="perfume_id"]').val(btnData.perfume_id);
+document.querySelectorAll(".delete-review").forEach((btn) => {
+    btn.addEventListener("click", (evt) => {
+        evt.preventDefault();
+        const btnData = evt.currentTarget.dataset;
+        const formDeleteReview = document.getElementById("form-delete-review");
+        formDeleteReview.querySelector('[name="review_id"]').value = btnData.review_id;
+        formDeleteReview.querySelector('[name="perfume_id"]').value = btnData.perfume_id;
+    });
 });
 
 /**
  * Opens the edit review modal passing data to edit review
  */
-$(".edit-review").on("click", (evt) => {
-    evt.preventDefault();
-    const btnData = $(evt.currentTarget).data();
-    const formEditReview = $("#form-edit-review");
-    formEditReview.find('[name="review_id"]').val(btnData.review_id);
-    formEditReview.find('[name="perfume_id"]').val(btnData.perfume_id);
+document.querySelectorAll(".edit-review").forEach((btn) => {
+    btn.addEventListener("click", (evt) => {
+        evt.preventDefault();
+        const btnData = evt.currentTarget.dataset;
+        const formEditReview = document.getElementById("form-edit-review");
+        formEditReview.querySelector('[name="review_id"]').value = btnData.review_id;
+        formEditReview.querySelector('[name="perfume_id"]').value = btnData.perfume_id;
+    });
 });
 
 /**
@@ -70,43 +78,46 @@ if (selectElement) selectElement.addEventListener("change", checkSelected);
 
 /**
  * Pre-populates the content of the review to edit it, in the modal.
- * Worked out together with the help from a gentleman on this question on SO:
- * https://www.shorturl.at/ahRX3
+ * Using event delegation for dynamic elements if necessary, though direct binding is usually fine.
  */
-$(document).on("click", "#editFormButton", function () {
-    const reviewText = $(this)
-        .parents("div")
-        .siblings("div.review-content")
-        .children("div")
-        .children("div.content-review")
-        .html();
-    CKEDITOR.instances.edit_review.setData(reviewText);
+document.addEventListener("click", function(e) {
+    if (e.target && e.target.id === 'editFormButton') {
+        const button = e.target;
+        const parent = button.closest(".row") || button.closest(".card-body");
+        if (parent) {
+            const contentDiv = parent.querySelector(".content-review");
+            if (contentDiv && window.CKEDITOR && CKEDITOR.instances.edit_review) {
+                CKEDITOR.instances.edit_review.setData(contentDiv.innerHTML);
+            }
+        }
+    }
 });
 
 /**
  * Shows modal with validation error in the event of submitting form in the modal
  * with no data on a DataRequired field.
- * This hack is a temporary workaround. Future version should have
- * JS dealing with forms on the frontend.
  */
-$(".is-invalid").closest(".modal").modal("show");
+document.addEventListener("DOMContentLoaded", () => {
+    const invalidInput = document.querySelector(".is-invalid");
+    if (invalidInput) {
+        const modalElement = invalidInput.closest(".modal");
+        if (modalElement) {
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+        }
+    }
+});
 
 /**
- * This loops through my img elements and on error replaces the
- * eventually missing or broken src attribute, making sure an image
- * is displayed in case the one on cloudinary is not found for some reason.
- * It will still throw a console error if that happens, but the user
- * will at least see a fallback image instead of a broken image icon.
- * This made possible to get rid of my inline 'onerror' JS in the templates
- * My question on SO: shorturl.at/bmJS4
+ * Fallback for missing images
  */
-$(document).ready(() => {
-    $("img").each(function () {
-        this.onerror = () => {
-            if ($(this).hasClass("user-picture")) {
-                $(this).attr("src", "../static/images/default.png");
-            } else if ($(this).hasClass("perfume-picture")) {
-                $(this).attr("src", "../static/images/generic.jpg");
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("img").forEach((img) => {
+        img.onerror = () => {
+            if (img.classList.contains("user-picture")) {
+                img.src = "/static/images/default.png";
+            } else if (img.classList.contains("perfume-picture")) {
+                img.src = "/static/images/generic.jpg";
             }
         };
     });
