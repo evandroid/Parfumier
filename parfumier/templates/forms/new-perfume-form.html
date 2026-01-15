@@ -1,20 +1,20 @@
 <!-- New perfume form -->
 <form method=POST enctype="multipart/form-data" id="form-perfume" novalidate>
     {{ form.hidden_tag() }}
-    <div class="form-row mb-4">
-        <div class="col-12 col-md-3 text-right text-md-left">
+    <div class="row mb-4">
+        <div class="col-12 col-md-3 text-end text-md-start">
             <span class="form-control-thumbnail"></span><br>
-            <p class="form-control-filename new-pic-select mr-0 shadow-sm" data-text="Picture" id="pictureFileName"></p>
+            <p class="form-control-filename new-pic-select me-0 shadow-sm" data-text="Picture" id="pictureFileName"></p>
         </div>
-        <div class="col-12 col-md-9 text-right pl-4">
+        <div class="col-12 col-md-9 text-end ps-4">
             <p class="edit-user-username">Perfume Name</p>
             <p class="edit-user-names">Brand</p>
             <p class="edit-user-email">Type</p>
         </div>
     </div>
 
-    <div class="form-group">
-        {{ form.brand.label(class="form-control-label") }}
+    <div class="mb-3">
+        {{ form.brand.label(class="form-label") }}
         {% if form.brand.errors %}
         {{ form.brand(class="form-control form-control-md is-invalid border-white shadow-sm item") }}
         <div class="invalid-feedback">
@@ -27,8 +27,8 @@
         {% endif %}
     </div>
 
-    <div class="form-group">
-        {{ form.name.label(class="form-control-label") }}
+    <div class="mb-3">
+        {{ form.name.label(class="form-label") }}
         {% if form.name.errors %}
         {{ form.name(class="form-control form-control-md is-invalid border-white shadow-sm item") }}
         <div class="invalid-feedback">
@@ -41,10 +41,10 @@
         {% endif %}
     </div>
 
-    <div class="form-group">
-        {{ form.perfume_type.label(class="form-control-label") }}
+    <div class="mb-3">
+        {{ form.perfume_type.label(class="form-label") }}
         {% if form.perfume_type.errors %}
-        <select class="custom-select is-invalid" id="perfume_type" name="perfume_type">
+        <select class="form-select is-invalid" id="perfume_type" name="perfume_type">
             <option disabled selected>Choose type</option>
             {% for type in types %}
             <option value="{{ type.type_name }}">{{ type.type_name }}</option>
@@ -57,7 +57,7 @@
         </div>
         {% else %}
         <div class="input-group mb-3">
-            <select class="custom-select border-white shadow-sm" id="perfume_type" name="perfume_type">
+            <select class="form-select border-white shadow-sm" id="perfume_type" name="perfume_type">
                 <option disabled selected>Choose type</option>
                 {% for type in types %}
                 <option value="{{ type.type_name }}">{{ type.type_name }}</option>
@@ -67,8 +67,8 @@
         {% endif %}
     </div>
 
-    <div class="form-group">
-        {{ form.description.label(class="form-control-label") }}
+    <div class="mb-3">
+        {{ form.description.label(class="form-label") }}
         {% if form.description.errors %}
         {{ form.description(class="form-control form-control-md is-invalid border-white shadow-sm") }}
         <div class="invalid-feedback">
@@ -81,9 +81,9 @@
         {% endif %}
     </div>
 
-    <div class="form-row mt-4">
+    <div class="row mt-4">
         <div class="col-6">
-            {{ form.picture.label(class="btn shadow-sm btn-sm my-buttons green form-control-label") }}
+            {{ form.picture.label(class="btn shadow-sm btn-sm my-buttons green form-label") }}
             {{ form.picture(class="form-control-file") }}
             {% if form.picture.errors %}
             {% for error in form.picture.errors %}
@@ -91,7 +91,7 @@
             {% endfor %}
             {% endif %}
         </div>
-        <div class="col-6 text-right">
+        <div class="col-6 text-end">
             {{ form.submit(class="btn btn-sm my-buttons blue shadow-sm text-center") }}
 
         </div>

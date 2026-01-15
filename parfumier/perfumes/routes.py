@@ -30,7 +30,7 @@ def all_perfumes():
     page = request.args.get(get_page_parameter(), type=int, default=1)
     types = mongo.db.types.find().sort("type_name")
     page_count = 8
-    total_perfumes = mongo.db.perfumes.count()
+    total_perfumes = mongo.db.perfumes.count_documents({})
     pagination = Pagination(
         per_page=8,
         page=page,

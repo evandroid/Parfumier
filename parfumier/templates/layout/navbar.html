@@ -3,36 +3,35 @@
     id="navbar">
     <div class="container-fluid">
         <a class="navbar-brand logo" href="{{ url_for("perfumes.all_perfumes") }}">Parfumier</a>
-        <button data-toggle="collapse" class="navbar-toggler" data-target="#navbarNav">
-            <span class="sr-only">Toggle navigation</span>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="nav navbar-nav mr-auto">
-                <li class="nav-item" role="presentation">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
                     <a class="nav-link" href="{{ url_for("main.about") }}">About</a>
                 </li>
-                <li class="nav-item" role="presentation">
+                <li class="nav-item">
                     <a class="nav-link" href="{{ url_for("perfumes.all_perfumes") }}">Perfumes</a>
                 </li>
-                <li class="nav-item" role="presentation">
+                <li class="nav-item">
                     <a class="nav-link" href="{{ url_for("types.all_types") }}">Types</a>
                 </li>
             </ul>
-            <ul class="nav navbar-nav ml-auto">
+            <ul class="navbar-nav ms-auto">
                 <!-- Logic to display menu items depending on session status -->
                 {% if current_user.is_authenticated %}
-                <li class="nav-item" role="presentation">
+                <li class="nav-item">
                     <a class="nav-link active" href="{{ url_for("users.account") }}">Account</a>
                 </li>
-                <li class="nav-item" role="presentation">
+                <li class="nav-item">
                     <a class="nav-link" href="{{ url_for("users.logout") }}">Logout</a>
                 </li>
                 {% else %}
-                <li class="nav-item" role="presentation">
+                <li class="nav-item">
                     <a class="nav-link" href="{{ url_for("users.login") }}">Login</a>
                 </li>
-                <li class="nav-item" role="presentation">
+                <li class="nav-item">
                     <a class="nav-link" href="{{ url_for("users.register") }}">Register</a>
                 </li>
                 {% endif %}
